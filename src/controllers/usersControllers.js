@@ -100,7 +100,7 @@ const registerUser = async (req, res) => {
 // INICIAR SESIÓN
 // ==============================
 
-const loginUser = async (req, res) => {
+const loginUser = async (req, res, next) => {
   try {
     // Validar información con Zod
     const validation = loginSchema.safeParse(req.body)
@@ -161,11 +161,7 @@ const loginUser = async (req, res) => {
       )
     )
   } catch (error) {
-    console.log(error)
-
-    return res.status(500).json(
-      errorResponse("Error interno del servidor", error.message)
-    )
+    return next(error)
   }
 }
 
